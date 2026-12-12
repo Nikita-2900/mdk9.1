@@ -1,0 +1,28 @@
+.main {
+    display: flex;
+    flex-direction: row;
+}
+
+.w_filters {
+    display: flex;
+    flex-direction: column;
+}
+
+.w_main {
+    display: flex;
+    flex-direction: column;
+}
+
+.f_category {
+    display: flex;
+    flex-direction: column;
+}
+
+.f_price {
+    display: flex;
+    flex-direction: column;
+}
+.c_input {
+    display: flex;
+    flex-direction: row;
+}
