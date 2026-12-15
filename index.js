@@ -4,7 +4,8 @@ const products = [
     { img: "images/image3.jpg", title: "Наклейка 4К", price: 150, category: "Другое" },
     { img: "images/image4.jpg", title: "ВАЗ-2114", price: 120000, category: "Автомобиль" },
     { img: "images/image5.jpg", title: "Комплект стоек SS20 -50/-70 LADA SAMARA", price: 43150, category: "Запчасти" },
-    { img: "images/image6.jpg", title: "Болотные штампы r14 ВАЗ", price: 2400, category: "Запчасти" }
+    { img: "images/image6.jpg", title: "Болотные штампы r14 ВАЗ", price: 2400, category: "Запчасти" },
+    { img: "images/image7.jpg", title: "Газелька", price: 279000, category: "Автомобиль" }
 ];
 const productList = document.getElementById("productList")
 const c1 = document.getElementById("c1")
@@ -12,14 +13,47 @@ const c2 = document.getElementById("c2")
 const c3 = document.getElementById("c3")
 const ot = document.getElementById("ot")
 const doo = document.getElementById("do")
+const search = document.getElementById("search")
 
 renderProduct()
 
 function renderProduct() {
     productList.innerHTML = ''
-    products.forEach((x) => {
+    let total_products = []
+    if (c1.checked) {
+        total_products = products.filter((x) => {
+            return x.category == "Автомобиль"
+        });
+    }
+    else if (c2.checked) {
+        total_products = products.filter((x) => {
+            return x.category == "Запчасти"
+        });
+    }
+    else if (c3.checked) {
+        total_products = products.filter((x) => {
+            return x.category == "Другое"
+        });
+    }
+    else {
+        total_products = products
+    };
+    if (doo.value > 0) {
+        total_products = total_products.filter((x) => {
+            return x.price >= ot.value && x.price <= doo.value
+        })
+    };
+    if (search.value.trim() !== '') {
+        const srch = search.value.trim().toLowerCase();
+        total_products = total_products.filter((x) => {
+            return x.title.toLowerCase().includes(srch)
+        });
+    }
+    total_products.forEach((x) => {
         const div = document.createElement('div');
         const image = document.createElement('img')
+        image.style.height = "250px"
+        image.style.width = "250px"
         image.src = x.img
         const p1 = document.createElement('p')
         p1.textContent = x.title
@@ -31,3 +65,42 @@ function renderProduct() {
         productList.append(div)
     });
 };
+
+c1.addEventListener('change', () => {
+    if (c1.checked) {
+        c2.checked = ""
+        c3.checked = ""
+    }
+    renderProduct()
+});
+c2.addEventListener('change', () => {
+    if (c2.checked) {
+        c1.checked = ""
+        c3.checked = ""
+    }
+    renderProduct()
+
+});
+c3.addEventListener('change', () => {
+    if (c3.checked) {
+        c1.checked = ""
+        c2.checked = ""
+    }
+    renderProduct()
+});
+ot.addEventListener('change', () => {
+    if (ot.value < 0) {
+        ot.value = 0
+    };
+    renderProduct()
+});
+doo.addEventListener('change', () => {
+    if (doo.value < ot.value) {
+        doo.value = ot.value
+    };
+    renderProduct()
+});
+search.addEventListener('change', () => {
+    renderProduct()
+});
+
