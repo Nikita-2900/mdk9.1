@@ -38,6 +38,25 @@
 
             </div>
             <button id="add_obj">+</button>
+            <dialog id="addProduct">
+                <h3>Добавление товара</h3>
+                <label for="add_title">Введите название</label>
+                <input type="text" id="add_title">
+                <label for="add_price">Введите цену</label>
+                <input type="number" id="add_price">
+                <label for="add_img">Добавьте картинку(ссылку)</label>
+                <input type="text" id="add_img">
+                <label for="add_category">Выберите категорию</label>
+                <select id="add_category">
+                    <option value="" hidden disabled selected>Выберите категорию</option>
+                    <option value="Автомобиль">Автомобиль</option>
+                    <option value="Запчасти">Запчасти</option>
+                    <option value="Другое">Другое</option>
+                </select>
+                <button id="add">Добавить</button>
+                <button id="close_btn">Закрыть</button>
+                <p id="err"></p>
+            </dialog>
         </div>
     </div>
 </body>

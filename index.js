@@ -15,6 +15,17 @@ const ot = document.getElementById("ot")
 const doo = document.getElementById("do")
 const search = document.getElementById("search")
 
+const add_obj = document.getElementById("add_obj")
+const addProduct = document.getElementById("addProduct")
+const close_btn = document.getElementById("close_btn")
+const add = document.getElementById("add")
+const err = document.getElementById("err")
+
+const add_title = document.getElementById("add_title")
+const add_price = document.getElementById("add_price")
+const add_img = document.getElementById("add_img")
+const add_category = document.getElementById("add_category")
+
 renderProduct()
 
 function renderProduct() {
@@ -102,5 +113,30 @@ doo.addEventListener('change', () => {
 });
 search.addEventListener('change', () => {
     renderProduct()
+});
+add_obj.addEventListener('click', () => {
+    addProduct.showModal();
+});
+close_btn.addEventListener('click', () => {
+    addProduct.close();
+});
+add.addEventListener('click', () => {
+    if (add_title.value.trim() == "" || add_price.value.trim() == "" || add_img.value.trim() == "" || add_category.value.trim() == "") {
+        err.textContent = "Введите всю информацию"
+    }
+    else {
+        const new_obj = { img: "", title: "", price: 0, category: "" }
+        new_obj.title = add_title.value
+        new_obj.price = add_price.value
+        new_obj.img = add_img.value
+        new_obj.category = add_category.value
+        products.push(new_obj)
+        err.textContent = "Товар добавлен"
+        add_title.value = ""
+        add_price.value = ""
+        add_img.value = ""
+        add_category.value = ""
+        renderProduct()
+    };
 });
 
