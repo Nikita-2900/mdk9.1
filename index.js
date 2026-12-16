@@ -63,8 +63,6 @@ function renderProduct() {
     total_products.forEach((x) => {
         const div = document.createElement('div');
         const image = document.createElement('img')
-        image.style.height = "250px"
-        image.style.width = "250px"
         image.src = x.img
         const p1 = document.createElement('p')
         p1.textContent = x.title
